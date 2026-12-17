@@ -1,7 +1,7 @@
 {
   "id": "free-music",
   "name": "Free music",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "maker": "The Mint authors",
   "description": "Music that its makers let everybody copy: songs, albums and artists under Creative Commons licences or in the public domain, from the Internet Archive and the Free Music Archive. It needs no account.",
   "icon": "icon.svg",

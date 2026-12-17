@@ -96,7 +96,7 @@ impl Plugin {
         let open = Source { broken: open_broken, ..Source::default() };
         let sources = [start(Router::new().fallback(source).with_state(archive.clone())).await, start(Router::new().fallback(source).with_state(open)).await];
         let troubles = Troubles::default();
-        let catalog = Catalog::at(&sources[0], &sources[1], commercial, troubles.clone());
+        let catalog = Catalog::at(&sources[0], &sources[1], commercial, troubles.clone(), None);
         Self { address: start(router(catalog, "secret".into(), troubles)).await, archive, sources }
     }
 
@@ -155,6 +155,10 @@ async fn an_album_of_a_label() {
     let id = song["id"].as_str().unwrap().replace(':', "%3A").replace('/', "%2F");
     let stream = plugin.json(&format!("stream/song/{id}.json")).await;
     let url = stream["streams"][0]["url"].as_str().unwrap();
+    let quality = json!({"codec": "mp3", "lossless": false, "bitrate": 320, "bytes": 20368851});
+    assert_eq!((&stream["streams"][0]["quality"], &song["quality"]), (&quality, &quality));
+    let flac = songs.iter().find(|song| song["id"].as_str().unwrap().ends_with(".flac")).unwrap();
+    assert_eq!(flac["quality"], json!({"codec": "flac", "lossless": true, "bitrate": 663, "bytes": 36505915}));
     assert_eq!(url, format!("{}/7/items/badpanda018/01RidingAloneForThousandsOfMiles-Lullaby.mp3", plugin.sources[0]), "where the redirect leads");
     assert_eq!(plugin.ask("stream/song/ia%3Abadpanda018%2Fbadpanda018_meta.xml.json").await.status(), 404);
 }
@@ -180,6 +184,7 @@ async fn nothing_comes_in_without_a_licence() {
     assert!(album["description"].as_str().unwrap().starts_with("2 of its 3 songs are here."));
     let stream = plugin.json("stream/song/oa%3A2.json").await;
     assert!(stream["streams"][0]["url"].as_str().unwrap().starts_with(&format!("{}/api/v2/listen/", plugin.sources[1])));
+    assert_eq!(stream["streams"][0]["quality"], json!({"codec": "mp3", "lossless": false, "bitrate": 128, "bytes": 4815206}));
     let query = plugin.archive.asked.lock().unwrap().join(" ");
     assert!(!query.contains("advancedsearch"));
     let found = plugin.names("catalog/album/find/search=love.json").await;

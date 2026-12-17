@@ -19,7 +19,7 @@ Mint shows the key of the source before you agree. It must be
 6bab 7a2e 85b1 e25f 66f4 cae5 d1d9 6c18
 ```
 
-It runs on Linux, on PCs (x86_64) and on ARM computers such as a Raspberry Pi with a 64-bit system (aarch64).
+It runs on Linux, on PCs (x86_64) and on ARM computers such as a Raspberry Pi with a 64-bit system (aarch64). Volunteers who help a Mint can also run it on Windows and macOS.
 
 ## Where the music comes from
 
@@ -28,7 +28,9 @@ It runs on Linux, on PCs (x86_64) and on ARM computers such as a Raspberry Pi wi
 | [Internet Archive](https://archive.org) | its copy of the albums on Jamendo, 27 netlabels that gave their own music away, and the classical recordings of Musopen |
 | [Open Audio](https://open.audio) | its copy of the Free Music Archive |
 
-Both have a public interface that needs no key, allow programs like this one, and say for every item under which licence it is. The plugin says who it is, asks a few things at a time, and remembers the answers for some hours. The audio goes from the source to your server without detours. If one source is down, the other goes on.
+Both have a public interface that needs no key, allow programs like this one, and say for every item under which licence it is. The plugin says who it is, asks a few things at a time, and remembers the answers for some hours and covers for longer. The audio goes from the source to your server without detours. If one source is down, the other goes on.
+
+With every song the plugin says what its file is like, as far as the source tells: the format, the size and the average bitrate. So Mint can choose when other plugins have the same song. Neither source names the international number of a recording (ISRC).
 
 Others were left out for a reason:
 
@@ -72,7 +74,7 @@ curl -H 'Authorization: Bearer secret' -H 'x-mint-plugin-protocol: 2' \
   'http://127.0.0.1:8099/v2/catalog/song/find/search=blue%20moon.json'
 ```
 
-[`build.sh`](build.sh) makes the programs for both kinds of computers and fills [`docs/`](docs), which is the source that Mint reads: a signed list and the packages. Raise the version in `Cargo.toml` and `plugin.json` first.
+[`build.sh`](build.sh) makes the programs for all kinds of computers and fills [`docs/`](docs), which is the source that Mint reads: a signed list and the packages. Raise the version in `Cargo.toml` and `plugin.json` first.
 
 ## Write your own
 
@@ -85,6 +87,7 @@ A plugin is a program that listens on `127.0.0.1` and answers a handful of addre
 | [`src/catalog.rs`](src/catalog.rs) | shelves, search and pages, put together from all sources |
 | [`src/entry.rs`](src/entry.rs) | what Mint wants to know about a song, album or artist |
 | [`src/archive.rs`](src/archive.rs), [`src/openaudio.rs`](src/openaudio.rs) | one source each. Yours would go here |
+| [`src/covers.rs`](src/covers.rs) | keeps covers, and tries again when a source is slow |
 | [`src/shelves.rs`](src/shelves.rs) | the albums picked for Home |
 
 Change `id`, `name` and `maker` in `plugin.json`, and the same `id` in `src/server.rs` and `src/catalog.rs`. Then make your own source and put the folder on any web server:

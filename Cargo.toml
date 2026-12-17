@@ -1,6 +1,6 @@
 [package]
 name = "mint-plugin-free-music"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 license = "MIT"
 description = "Openly licensed music for Mint, from the Internet Archive and Open Audio"
@@ -18,11 +18,17 @@ path = "src/main.rs"
 axum = { version = "0.8", default-features = false, features = ["http1", "tokio"] }
 futures-util = { version = "0.3", default-features = false, features = ["std"] }
 percent-encoding = "2"
-# The certificates of the computer if it has some, or else the built-in ones.
-reqwest = { version = "0.12", default-features = false, features = ["gzip", "http2", "rustls-tls-native-roots", "rustls-tls-webpki-roots", "system-proxy"] }
+reqwest = { version = "0.12", default-features = false, features = ["gzip", "http2", "rustls-tls-webpki-roots"] }
 serde_json = "1"
 tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "signal", "sync", "time"] }
 unicode-normalization = "0.1"
+
+# The certificates and proxy of the computer too. On a Mac they would need Apple's SDK to build.
+[target.'cfg(not(target_os = "macos"))'.dependencies]
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls-native-roots", "system-proxy"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["test-util"] }
 
 [profile.release]
 lto = true

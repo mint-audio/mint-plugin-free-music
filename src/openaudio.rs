@@ -6,7 +6,7 @@
 //! Music Archive do, and the server's own field says the same.
 
 use crate::{
-    entry::{Album, Entry, Kind},
+    entry::{Album, Entry, Kind, Quality},
     licence,
     server::Troubles,
     text::{has_all, has_any, is_fit, key, same, tidy},
@@ -120,6 +120,7 @@ impl OpenAudio {
             album: album.as_ref().map(|album| album.name.clone()),
             poster: album.as_ref().and_then(|album| album.poster.clone()),
             seconds: Some(seconds as u32),
+            quality: upload["size"].as_u64().filter(|size| *size > 0).map(|size| Quality::of(codec(upload), size, seconds as f64)),
             link: Some(format!("{HOME}/library/tracks/{id}")),
             plays: given["downloads_count"].as_u64().unwrap_or_default(),
             ..entry(Kind::Song, format!("oa:{id}"), name, artist)
@@ -190,12 +191,12 @@ impl OpenAudio {
         Ok(Album { about, songs: page.tracks.into_iter().map(|track| track.song).collect(), left_out: page.left_out })
     }
 
-    pub async fn stream(&self, id: &str) -> Result<String> {
+    pub async fn stream(&self, id: &str) -> Result<(String, Option<Quality>)> {
         let id: u64 = id.parse().map_err(|_| Error::Missing)?;
         let given = self.web.json(&format!("api/v2/tracks/{id}")).await?;
-        self.track(&given).ok_or(Error::Missing)?;
+        let quality = self.track(&given).ok_or(Error::Missing)?.song.quality;
         let path = given["listen_url"].as_str().filter(|path| path.starts_with("/api/")).ok_or(Error::Missing)?;
-        self.web.end_of(&format!("{}{path}", self.web.base())).await
+        Ok((self.web.end_of(&format!("{}{path}", self.web.base())).await?, quality))
     }
 
     pub async fn cover(&self, id: &str) -> Result<(String, Vec<u8>)> {
@@ -216,6 +217,17 @@ impl Track {
     fn has(&self, words: &[String]) -> bool {
         has_all(words, &[&self.song.name, &self.song.artist, self.song.album.as_deref().unwrap_or_default()])
     }
+}
+
+/// An `audio/ogg` can be one of several.
+fn codec(upload: &Value) -> Option<&'static str> {
+    Some(match upload["mimetype"].as_str()? {
+        "audio/mpeg" | "audio/mp3" => "mp3",
+        "audio/flac" | "audio/x-flac" => "flac",
+        "audio/opus" => "opus",
+        "audio/wav" | "audio/x-wav" | "audio/aiff" | "audio/x-aiff" => "pcm",
+        _ => return None,
+    })
 }
 
 /// "Ada & Bo", as the song says it.

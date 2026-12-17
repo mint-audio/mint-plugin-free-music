@@ -2,18 +2,20 @@
 
 use crate::{
     archive::{self, Archive},
-    entry::{Album, Entry, Kind},
+    covers::Covers,
+    entry::{Album, Entry, Kind, Quality},
     openaudio::{self, OpenAudio},
     server::Troubles,
     shelves::{Shelf, SHELVES},
     text::{key, same},
-    web::{Error, Result},
+    web::{part, Error, Result},
 };
 use futures_util::future::join_all;
 use serde_json::{json, Value};
 use std::{
     cmp::Reverse,
     future::Future,
+    path::PathBuf,
     sync::Arc,
     time::{Duration, SystemTime, UNIX_EPOCH},
 };
@@ -36,6 +38,7 @@ const PATIENCE: Duration = Duration::from_millis(12_500);
 pub struct Catalog {
     archive: Arc<Archive>,
     open: Arc<OpenAudio>,
+    covers: Arc<Covers>,
 }
 
 /// Goes on in the background when it takes too long, so that the answer is there the next time.
@@ -44,15 +47,17 @@ async fn within<T: Send + 'static>(until: Instant, work: impl Future<Output = Re
 }
 
 impl Catalog {
-    pub fn new(commercial: bool, troubles: Troubles) -> Self {
-        Self::at(archive::HOME, openaudio::HOME, commercial, troubles)
+    /// `cache`: a folder for covers.
+    pub fn new(commercial: bool, troubles: Troubles, cache: Option<PathBuf>) -> Self {
+        Self::at(archive::HOME, openaudio::HOME, commercial, troubles, cache)
     }
 
     /// With other addresses, for tests.
-    pub fn at(archive: &str, open: &str, commercial: bool, troubles: Troubles) -> Self {
+    pub fn at(archive: &str, open: &str, commercial: bool, troubles: Troubles, cache: Option<PathBuf>) -> Self {
         Self {
             archive: Arc::new(Archive::new(archive, commercial, troubles.clone())),
             open: Arc::new(OpenAudio::new(open, commercial, troubles)),
+            covers: Arc::new(Covers::new(cache)),
         }
     }
 
@@ -184,7 +189,7 @@ impl Catalog {
     }
 
     /// An address for Mint to load a song from.
-    pub async fn stream(&self, id: &str) -> Result<String> {
+    pub async fn stream(&self, id: &str) -> Result<(String, Option<Quality>)> {
         match id.split_once(':') {
             Some(("ia", id)) => self.archive.stream(id).await,
             Some(("oa", id)) => self.open.stream(id).await,
@@ -193,12 +198,18 @@ impl Catalog {
     }
 
     pub async fn cover(&self, source: &str, id: &str) -> Result<(String, Vec<u8>)> {
-        match source {
-            "ia" => self.archive.cover(id).await,
-            "own" => archive::own_cover(id).map(|picture| ("image/png".to_owned(), picture.to_vec())).ok_or(Error::Missing),
-            "oa" => self.open.cover(id).await,
-            _ => Err(Error::Missing),
+        if source == "own" {
+            return archive::own_cover(id).map(|picture| ("image/png".to_owned(), picture.to_vec())).ok_or(Error::Missing);
         }
+        if !["ia", "oa"].contains(&source) {
+            return Err(Error::Missing);
+        }
+        let (archive, open, covers) = (self.archive.clone(), self.open.clone(), self.covers.clone());
+        let (source, id) = (source.to_owned(), id.to_owned());
+        within(Instant::now() + PATIENCE, async move {
+            covers.get(&format!("{source}-{}", part(&id)), || async { if source == "ia" { archive.cover(&id).await } else { open.cover(&id).await } }).await
+        })
+        .await
     }
 }
 
@@ -282,7 +293,10 @@ pub async fn answer(catalog: &Catalog, path: &str) -> Option<Result<Value>> {
         ["catalog", _, _, _] => metas(Ok(Vec::new())),
         ["meta", "album", id] => catalog.album(&decoded(id)?).await.map(|album| json!({"meta": album.json()})),
         ["meta", "artist", id] => catalog.artist(&decoded(id)?).await.map(|artist| json!({"meta": artist})),
-        ["stream", "song", id] => catalog.stream(&decoded(id)?).await.map(|url| json!({"streams": [{"url": url}]})),
+        ["stream", "song", id] => catalog.stream(&decoded(id)?).await.map(|(url, quality)| json!({"streams": [match quality {
+            Some(quality) => json!({"url": url, "quality": quality.json()}),
+            None => json!({"url": url}),
+        }]})),
         _ => return None,
     })
 }

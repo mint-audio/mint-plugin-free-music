@@ -30,6 +30,38 @@ impl Kind {
     }
 }
 
+/// What a song's file is like, as far as its source tells.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Quality {
+    pub codec: Option<&'static str>,
+    pub bit_depth: Option<u8>,
+    pub bytes: u64,
+    /// On average, in kbit/s.
+    pub bitrate: Option<u32>,
+}
+
+impl Quality {
+    pub fn of(codec: Option<&'static str>, bytes: u64, seconds: f64) -> Self {
+        let bitrate = (seconds > 0.0).then(|| (bytes as f64 / 125.0 / seconds).round() as u32);
+        Self { codec, bytes, bitrate, bit_depth: None }
+    }
+
+    pub fn json(&self) -> Value {
+        let mut all = json!({"bytes": self.bytes});
+        if let Some(codec) = self.codec {
+            all["codec"] = json!(codec);
+            all["lossless"] = json!(["flac", "alac", "pcm"].contains(&codec));
+        }
+        if let Some(depth) = self.bit_depth {
+            all["bitDepth"] = json!(depth);
+        }
+        if let Some(bitrate) = self.bitrate {
+            all["bitrate"] = json!(bitrate);
+        }
+        all
+    }
+}
+
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Entry {
     pub kind: Kind,
@@ -42,6 +74,7 @@ pub struct Entry {
     pub poster: Option<String>,
     pub year: Option<u16>,
     pub seconds: Option<u32>,
+    pub quality: Option<Quality>,
     pub licence: Option<Licence>,
     /// Its page at the source.
     pub link: Option<String>,
@@ -84,6 +117,7 @@ impl Entry {
             put("album", json!(self.album));
             put("year", json!(self.year));
             put("duration", json!(self.seconds));
+            put("quality", json!(self.quality.as_ref().map(Quality::json)));
             put("license", json!(self.licence.as_ref().map(|licence| json!({"name": licence.name, "url": licence.url}))));
             put("link", json!(self.link));
             put("credit", json!(self.credit()));

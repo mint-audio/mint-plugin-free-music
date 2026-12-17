@@ -3,7 +3,7 @@
   "name": "Free music",
   "description": "Openly licensed music for every Mint.",
   "key": "W8ZveQe6hGYPInzV6A70yYozdtAjsBaGUmOoPqYEbag=",
-  "serial": 1797536768,
+  "serial": 1797551476,
   "plugins": [
     {
       "id": "free-music",
@@ -19,6 +19,36 @@
       ],
       "protocol": 2,
       "versions": [
+        {
+          "version": "0.2.0",
+          "packages": {
+            "linux-aarch64": {
+              "file": "free-music/free-music-0.2.0-linux-aarch64.mintplugin",
+              "bytes": 2564062,
+              "sha256": "4ce1f656ea147f52d39d389ec0ae1ff547d3dd66a12b3a150d112c80091fdbc2"
+            },
+            "linux-x86_64": {
+              "file": "free-music/free-music-0.2.0-linux-x86_64.mintplugin",
+              "bytes": 2685730,
+              "sha256": "deb6ffe3ecf2b82b0cca2ac3c8d98b6251765b36fb40e7b0091ca1b9ad3f6d31"
+            },
+            "macos-aarch64": {
+              "file": "free-music/free-music-0.2.0-macos-aarch64.mintplugin",
+              "bytes": 2434482,
+              "sha256": "e8863a4d7555f880a580fb5135bea95f28cfa60a855deccc429391c3f53fa4cf"
+            },
+            "macos-x86_64": {
+              "file": "free-music/free-music-0.2.0-macos-x86_64.mintplugin",
+              "bytes": 2573067,
+              "sha256": "b474eba566016040d25384031f8a63ac961f66332b52c54eef2ba0a509cebaa5"
+            },
+            "windows-x86_64": {
+              "file": "free-music/free-music-0.2.0-windows-x86_64.mintplugin",
+              "bytes": 2632800,
+              "sha256": "7cf87c2fa6957866f42e076e2551ff5cd914412b49d8795decaa77928f3a2b18"
+            }
+          }
+        },
         {
           "version": "0.1.0",
           "packages": {

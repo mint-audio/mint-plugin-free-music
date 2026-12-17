@@ -39,6 +39,8 @@ pub struct Web {
     client: Client,
     /// Requests at the same time.
     turns: Semaphore,
+    /// A page has many pictures, and a search mustn't wait behind them.
+    pictures: Semaphore,
     troubles: Troubles,
 }
 
@@ -51,7 +53,7 @@ impl Web {
             .timeout(Duration::from_secs(12))
             .build()
             .expect("a web client");
-        Self { name, base: base.trim_end_matches('/').to_owned(), client, turns: Semaphore::new(at_once), troubles }
+        Self { name, base: base.trim_end_matches('/').to_owned(), client, turns: Semaphore::new(at_once), pictures: Semaphore::new(at_once), troubles }
     }
 
     pub fn base(&self) -> &str {
@@ -84,7 +86,7 @@ impl Web {
 
     /// A picture and its type.
     pub async fn picture(&self, url: &str) -> Result<(String, Vec<u8>)> {
-        let _turn = self.turns.acquire().await.map_err(|_| Error::Unreachable)?;
+        let _turn = self.pictures.acquire().await.map_err(|_| Error::Unreachable)?;
         let response = self.ask(self.client.get(url)).await?;
         let kind = response.headers().get("content-type").and_then(|kind| kind.to_str().ok()).unwrap_or_default();
         let kind = kind.split(';').next().unwrap_or_default().trim().to_ascii_lowercase();

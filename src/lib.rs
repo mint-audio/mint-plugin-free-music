@@ -3,6 +3,7 @@
 
 pub mod archive;
 pub mod catalog;
+pub mod covers;
 pub mod entry;
 pub mod licence;
 pub mod openaudio;

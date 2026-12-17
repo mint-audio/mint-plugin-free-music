@@ -5,7 +5,7 @@
 //! names another licence than its item stays out.
 
 use crate::{
-    entry::{Album, Entry, Kind},
+    entry::{Album, Entry, Kind, Quality},
     licence::{self, Licence},
     server::Troubles,
     text::{has_all, is_fit, key, same, tidy, without_front, without_number, without_tag},
@@ -177,15 +177,15 @@ impl Archive {
     }
 
     /// Where a song can be loaded.
-    pub async fn stream(&self, id: &str) -> Result<String> {
+    pub async fn stream(&self, id: &str) -> Result<(String, Option<Quality>)> {
         let item = self.item(item_of(id)).await?;
-        let known = item.albums.iter().flat_map(|album| &album.songs).any(|song| song.id.strip_prefix("ia:") == Some(id));
-        let (item, file) = id.split_once('/').filter(|_| known).ok_or(Error::Missing)?;
+        let song = item.albums.iter().flat_map(|album| &album.songs).find(|song| song.id.strip_prefix("ia:") == Some(id)).ok_or(Error::Missing)?;
+        let (item, file) = id.split_once('/').ok_or(Error::Missing)?;
         let end = self.web.end_of(&self.file(item, file)).await?;
         // The Archive hands its files out from machines of its own, and from nowhere else.
         let host = end.split('/').nth(2).unwrap_or_default();
         let own = host.ends_with(".archive.org") || end.starts_with(self.web.base());
-        own.then_some(end).ok_or(Error::Unreachable)
+        own.then(|| (end, song.quality.clone())).ok_or(Error::Unreachable)
     }
 
     pub async fn cover(&self, id: &str) -> Result<(String, Vec<u8>)> {
@@ -343,6 +343,27 @@ struct Sound<'a> {
     seconds: f64,
 }
 
+fn codec(name: &str, format: &str) -> Option<&'static str> {
+    let ending = name.rsplit('.').next()?.to_ascii_lowercase();
+    Some(match ending.as_str() {
+        "flac" => "flac",
+        "mp3" => "mp3",
+        "ogg" if format == "Ogg Vorbis" => "vorbis",
+        "opus" => "opus",
+        "m4a" if format.contains("Lossless") => "alac",
+        "aac" => "aac",
+        _ => return None,
+    })
+}
+
+fn quality_of(sound: &Sound) -> Quality {
+    let format = text(&sound.data["format"]);
+    let codec = codec(sound.name, &format);
+    let known = Quality::of(codec, number(&sound.data["size"]).unwrap_or_default(), sound.seconds);
+    // Only the better ones are named.
+    Quality { bit_depth: (codec == Some("flac") && format.starts_with("24bit")).then_some(24), ..known }
+}
+
 /// A file that Mint can play.
 fn sound(file: &Value) -> Option<Sound<'_>> {
     let name = file["name"].as_str()?;
@@ -492,6 +513,7 @@ fn song(album: &Entry, sound: &Sound, field: &dyn Fn(&str) -> String) -> Entry {
         artist,
         album: Some(album.name.clone()),
         seconds: Some(sound.seconds.round() as u32),
+        quality: Some(quality_of(sound)),
         ..album.clone()
     }
 }

@@ -2,11 +2,8 @@ use free_music::{
     catalog::Catalog,
     server::{router, serve, Troubles},
 };
-use std::{io, net::Ipv4Addr, process::ExitCode};
-use tokio::{
-    net::TcpListener,
-    signal::unix::{signal, SignalKind},
-};
+use std::{future::Future, io, net::Ipv4Addr, path::PathBuf, process::ExitCode};
+use tokio::net::TcpListener;
 
 #[tokio::main(worker_threads = 2)]
 async fn main() -> ExitCode {
@@ -33,10 +30,27 @@ async fn run() -> io::Result<()> {
     let troubles = Troubles::default();
     let listener = TcpListener::bind((Ipv4Addr::LOCALHOST, port)).await?;
     println!("Free music {} is ready{}", env!("CARGO_PKG_VERSION"), if commercial { ", without non-commercial licences" } else { "" });
-    let (mut stop, mut interrupt) = (signal(SignalKind::terminate())?, signal(SignalKind::interrupt())?);
+    let cache = std::env::var_os("MINT_PLUGIN_CACHE").map(PathBuf::from).filter(|folder| folder.is_absolute());
+    let stop = told_to_stop()?;
     tokio::select! {
-        result = serve(listener, router(Catalog::new(commercial, troubles.clone()), token, troubles)) => result,
-        _ = stop.recv() => Ok(()),
-        _ = interrupt.recv() => Ok(()),
+        result = serve(listener, router(Catalog::new(commercial, troubles.clone(), cache), token, troubles)) => result,
+        () = stop => Ok(()),
     }
+}
+
+#[cfg(unix)]
+fn told_to_stop() -> io::Result<impl Future<Output = ()>> {
+    use tokio::signal::unix::{signal, SignalKind};
+    let (mut stop, mut interrupt) = (signal(SignalKind::terminate())?, signal(SignalKind::interrupt())?);
+    Ok(async move {
+        tokio::select! {
+            _ = stop.recv() => {}
+            _ = interrupt.recv() => {}
+        }
+    })
+}
+
+#[cfg(not(unix))]
+fn told_to_stop() -> io::Result<impl Future<Output = ()>> {
+    Ok(async { drop(tokio::signal::ctrl_c().await) })
 }

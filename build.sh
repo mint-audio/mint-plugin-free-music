@@ -1,5 +1,5 @@
 #!/bin/sh
-# Makes the programs for both kinds of computers and puts them into docs/, which the web server serves
+# Makes the programs for every kind of computer and puts them into docs/, which the web server serves
 # as it is. It needs Rust (https://rustup.rs), zig, cargo-zigbuild and Mint's command.
 #
 #   MINT_PLUGIN_KEY=~/private/plugin-source.key ./build.sh
@@ -15,17 +15,19 @@ if [ "${1:-}" != --programs ] && [ -z "${MINT_PLUGIN_KEY:-}" ]; then
     exit 1
 fi
 
-# Static programs run on any Linux, however old.
-targets="x86_64-unknown-linux-musl aarch64-unknown-linux-musl"
+# Linux for servers: static programs run on any, however old. The others are for volunteers.
+kinds="linux-x86_64:x86_64-unknown-linux-musl linux-aarch64:aarch64-unknown-linux-musl
+    windows-x86_64:x86_64-pc-windows-gnu macos-x86_64:x86_64-apple-darwin macos-aarch64:aarch64-apple-darwin"
 # The programs shouldn't tell where on this computer they were made.
 export RUSTFLAGS="--remap-path-prefix=${CARGO_HOME:-$HOME/.cargo}=/cargo --remap-path-prefix=$PWD=/source"
-# shellcheck disable=SC2086
-rustup target add $targets
-for target in $targets; do
+for kind in $kinds; do
+    target=${kind#*:}
+    case $target in *windows*) ending=.exe ;; *) ending= ;; esac
+    rustup target add "$target"
     cargo zigbuild --release --locked --target "$target"
-    to=bin/linux-${target%%-*}
+    to=bin/${kind%%:*}
     mkdir -p "$to"
-    cp "${CARGO_TARGET_DIR:-target}/$target/release/$name" "$to/$name"
+    cp "${CARGO_TARGET_DIR:-target}/$target/release/$name$ending" "$to/$name$ending"
 done
 [ "${1:-}" = --programs ] && exit
 
