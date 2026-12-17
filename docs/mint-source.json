@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "name": "Free music",
+  "description": "Openly licensed music for every Mint.",
+  "key": "W8ZveQe6hGYPInzV6A70yYozdtAjsBaGUmOoPqYEbag=",
+  "serial": 1797536768,
+  "plugins": [
+    {
+      "id": "free-music",
+      "name": "Free music",
+      "description": "Music that its makers let everybody copy: songs, albums and artists under Creative Commons licences or in the public domain, from the Internet Archive and the Free Music Archive. It needs no account.",
+      "maker": "The Mint authors",
+      "icon": "free-music/icon.svg",
+      "does": [
+        "catalog"
+      ],
+      "runs_for": [
+        "plugins"
+      ],
+      "protocol": 2,
+      "versions": [
+        {
+          "version": "0.1.0",
+          "packages": {
+            "linux-aarch64": {
+              "file": "free-music/free-music-0.1.0-linux-aarch64.mintplugin",
+              "bytes": 2550737,
+              "sha256": "4b2791324b3ffc48717cc5a4ed37023e38cfa6476b0b2e6b9b13b990f5f98c1c"
+            },
+            "linux-x86_64": {
+              "file": "free-music/free-music-0.1.0-linux-x86_64.mintplugin",
+              "bytes": 2656709,
+              "sha256": "832ef921f7c202886f774d522cfa79d0fb581d145ebcbc927abd99dccb2d0400"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

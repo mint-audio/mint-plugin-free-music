@@ -1,0 +1,126 @@
+{
+ "count": 3,
+ "next": null,
+ "results": [
+  {
+   "id": 6981,
+   "title": "Singing In The Rain (Instrumental)",
+   "position": 18,
+   "disc_number": null,
+   "license": null,
+   "copyright": null,
+   "listen_url": "/api/v2/listen/afe67b55-f09e-40ad-a9d2-2e7ac32dcf88/",
+   "downloads_count": 44,
+   "content_category": "music",
+   "artist_credit": [
+    {
+     "credit": "David Mumford",
+     "joinphrase": ""
+    }
+   ],
+   "album": {
+    "id": 1238,
+    "title": "Bonfire Music",
+    "release_date": "2015-08-07",
+    "artist_credit": [
+     {
+      "credit": "David Mumford",
+      "joinphrase": ""
+     }
+    ],
+    "cover": {
+     "urls": {
+      "large_square_crop": "http://COVER/cover.jpg"
+     }
+    }
+   },
+   "uploads": [
+    {
+     "duration": 232,
+     "size": 3718481,
+     "mimetype": "audio/mpeg"
+    }
+   ]
+  },
+  {
+   "id": 6980,
+   "title": "Night Without Sleep (Instrumental)",
+   "position": 17,
+   "disc_number": null,
+   "license": "cc-by-4.0",
+   "copyright": "Attribution: http://creativecommons.org/licenses/by/4.0/",
+   "listen_url": "/api/v2/listen/c7dda16b-6570-4e8e-a8ef-958571bb536f/",
+   "downloads_count": 4,
+   "content_category": "music",
+   "artist_credit": [
+    {
+     "credit": "David Mumford",
+     "joinphrase": ""
+    }
+   ],
+   "album": {
+    "id": 1238,
+    "title": "Bonfire Music",
+    "release_date": "2015-08-07",
+    "artist_credit": [
+     {
+      "credit": "David Mumford",
+      "joinphrase": ""
+     }
+    ],
+    "cover": {
+     "urls": {
+      "large_square_crop": "http://COVER/cover.jpg"
+     }
+    }
+   },
+   "uploads": [
+    {
+     "duration": 300,
+     "size": 4815206,
+     "mimetype": "audio/mpeg"
+    }
+   ]
+  },
+  {
+   "id": 6979,
+   "title": "Mockingbird (Instrumental)",
+   "position": 16,
+   "disc_number": null,
+   "license": "cc-by-4.0",
+   "copyright": "Attribution: http://creativecommons.org/licenses/by/4.0/",
+   "listen_url": "/api/v2/listen/6e16ca1a-3eba-4afa-81ce-665d0b897765/",
+   "downloads_count": 9,
+   "content_category": "music",
+   "artist_credit": [
+    {
+     "credit": "David Mumford",
+     "joinphrase": ""
+    }
+   ],
+   "album": {
+    "id": 1238,
+    "title": "Bonfire Music",
+    "release_date": "2015-08-07",
+    "artist_credit": [
+     {
+      "credit": "David Mumford",
+      "joinphrase": ""
+     }
+    ],
+    "cover": {
+     "urls": {
+      "large_square_crop": "http://COVER/cover.jpg"
+     }
+    }
+   },
+   "uploads": [
+    {
+     "duration": 203,
+     "size": 3263742,
+     "mimetype": "audio/mpeg"
+    }
+   ]
+  }
+ ]
+}

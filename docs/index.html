@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free music for Mint</title>
+<meta name="description" content="A plugin for Mint with music that its makers let everybody copy.">
+<link rel="icon" href="icon.svg">
+<style>
+  :root { color-scheme: light dark; --text: #14302c; --soft: #4b6863; --back: #f5fbf9; --card: #fff; --line: #d5e6e1; --link: #0b6f68; }
+  @media (prefers-color-scheme: dark) { :root { --text: #e6f4f0; --soft: #a3bdb7; --back: #0e1b19; --card: #152724; --line: #27403b; --link: #5fd9bf; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--back); color: var(--text); font: 17px/1.6 system-ui, sans-serif; }
+  main { max-width: 40rem; margin: 0 auto; padding: 3.5rem 1.25rem 4rem; }
+  img { width: 88px; height: 88px; display: block; }
+  h1 { font-size: 2.1rem; line-height: 1.15; margin: 1.5rem 0 .75rem; text-wrap: balance; }
+  h2 { font-size: 1.2rem; margin: 2.5rem 0 .5rem; }
+  p { margin: 0 0 1rem; }
+  a { color: var(--link); }
+  .soft { color: var(--soft); }
+  pre { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1rem; margin: 0 0 1rem; overflow-x: auto; font: 14px/1.7 ui-monospace, monospace; }
+</style>
+<main>
+  <img src="icon.svg" alt="">
+  <h1>Free music for Mint</h1>
+  <p>A plugin for Mint, the music server you run yourself. It brings songs, albums and artists whose makers let everybody copy their music: public domain and Creative Commons, from the Internet Archive and the Free Music Archive.</p>
+
+  <h2>Add it</h2>
+  <p>This is an address for Mint, not a page to browse. Mint knows the plugin from the start. If yours doesn’t have it, run this on your server:</p>
+  <pre>mint source add https://mint-audio.github.io/mint-plugin-free-music/
+mint plugins install free-music</pre>
+  <p>Mint then shows the key of this source. It must be:</p>
+  <pre>6bab 7a2e 85b1 e25f 66f4 cae5 d1d9 6c18</pre>
+
+  <h2>Licences</h2>
+  <p>Every song in Mint shows its licence, whom to name and where it is from. Music without a clear, free licence stays out.</p>
+  <p class="soft">Is a licence wrong, or is your music here and shouldn’t be? <a href="https://github.com/mint-audio/mint-plugin-free-music/issues">Tell us</a>. The <a href="https://github.com/mint-audio/mint-plugin-free-music">source code</a> is open, and shows how to write a plugin of your own.</p>
+</main>
+</html>

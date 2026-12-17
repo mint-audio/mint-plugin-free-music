@@ -1,0 +1,175 @@
+{
+ "metadata": {
+  "identifier": "MusopenCollectionAsFlac",
+  "title": "Musopen Collection as FLAC",
+  "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+  "collection": [
+   "opensource_audio",
+   "community"
+  ],
+  "subject": "musopen; kickstarter; public domain; lossless; flac; classical music"
+ },
+ "files": [
+  {
+   "name": "Beethoven_EgmontOvertureOp.84/LudwigVanBeethoven-EgmontOvertureOp.84.flac",
+   "source": "original",
+   "format": "Flac",
+   "length": "540.89",
+   "title": "Ludwig van Beethoven - Egmont Overture, Op. 84",
+   "artist": "Czech National Symphony Orchestra",
+   "album": "Musopen Kickstarter Project",
+   "track": "34",
+   "size": "94777164"
+  },
+  {
+   "name": "Beethoven_EgmontOvertureOp.84/LudwigVanBeethoven-EgmontOvertureOp.84.mp3",
+   "source": "derivative",
+   "original": "Beethoven_EgmontOvertureOp.84/LudwigVanBeethoven-EgmontOvertureOp.84.flac",
+   "format": "VBR MP3",
+   "length": "09:00",
+   "title": "Ludwig van Beethoven - Egmont Overture, Op. 84",
+   "creator": "Czech National Symphony Orchestra",
+   "album": "Musopen Kickstarter Project",
+   "track": "34",
+   "size": "12851200"
+  },
+  {
+   "name": "Beethoven_EgmontOvertureOp.84/LudwigVanBeethoven-EgmontOvertureOp.84.ogg",
+   "source": "derivative",
+   "original": "Beethoven_EgmontOvertureOp.84/LudwigVanBeethoven-EgmontOvertureOp.84.flac",
+   "format": "Ogg Vorbis",
+   "length": "535.48",
+   "size": "5471112"
+  },
+  {
+   "name": "Greig_PeerGynt/EdvardGrieg-PeerGyntSuiteNo.1Op.46-01-Morning.flac",
+   "source": "original",
+   "format": "Flac",
+   "length": "229.18",
+   "title": "Edvard Grieg - Peer Gynt Suite No. 1, Op. 46 - 01 - Morning",
+   "artist": "Czech National Symphony Orchestra",
+   "album": "Musopen Kickstarter Project",
+   "track": "78",
+   "size": "39347119"
+  },
+  {
+   "name": "Greig_PeerGynt/EdvardGrieg-PeerGyntSuiteNo.1Op.46-01-Morning.mp3",
+   "source": "derivative",
+   "original": "Greig_PeerGynt/EdvardGrieg-PeerGyntSuiteNo.1Op.46-01-Morning.flac",
+   "format": "VBR MP3",
+   "length": "03:49",
+   "title": "Edvard Grieg - Peer Gynt Suite No. 1, Op. 46 - 01 - Morning",
+   "creator": "Czech National Symphony Orchestra",
+   "album": "Musopen Kickstarter Project",
+   "track": "78",
+   "size": "5473792"
+  },
+  {
+   "name": "Greig_PeerGynt/EdvardGrieg-PeerGyntSuiteNo.1Op.46-01-Morning.ogg",
+   "source": "derivative",
+   "original": "Greig_PeerGynt/EdvardGrieg-PeerGyntSuiteNo.1Op.46-01-Morning.flac",
+   "format": "Ogg Vorbis",
+   "length": "223.77",
+   "size": "2418167"
+  },
+  {
+   "name": "Greig_PeerGynt/EdvardGrieg-PeerGyntSuiteNo.1Op.46-02-AasesDeath.flac",
+   "source": "original",
+   "format": "Flac",
+   "length": "273.79",
+   "title": "Edvard Grieg - Peer Gynt Suite No. 1, Op. 46 - 02 - Aase's Death",
+   "artist": "Czech National Symphony Orchestra",
+   "album": "Musopen Kickstarter Project",
+   "track": "79",
+   "size": "43766391"
+  },
+  {
+   "name": "Greig_PeerGynt/EdvardGrieg-PeerGyntSuiteNo.1Op.46-02-AasesDeath.mp3",
+   "source": "derivative",
+   "original": "Greig_PeerGynt/EdvardGrieg-PeerGyntSuiteNo.1Op.46-02-AasesDeath.flac",
+   "format": "VBR MP3",
+   "length": "04:33",
+   "title": "Edvard Grieg - Peer Gynt Suite No. 1, Op. 46 - 02 - Aase's Death",
+   "creator": "Czech National Symphony Orchestra",
+   "album": "Musopen Kickstarter Project",
+   "track": "79",
+   "size": "6298112"
+  },
+  {
+   "name": "Greig_PeerGynt/EdvardGrieg-PeerGyntSuiteNo.1Op.46-02-AasesDeath.ogg",
+   "source": "derivative",
+   "original": "Greig_PeerGynt/EdvardGrieg-PeerGyntSuiteNo.1Op.46-02-AasesDeath.flac",
+   "format": "Ogg Vorbis",
+   "length": "268.38",
+   "size": "2814734"
+  },
+  {
+   "name": "Greig_PeerGynt/EdvardGrieg-PeerGyntSuiteNo.1Op.46-03-AnitrasDream.flac",
+   "source": "original",
+   "format": "Flac",
+   "length": "239.65",
+   "title": "Edvard Grieg - Peer Gynt Suite No. 1, Op. 46 - 03 - Anitra's Dream",
+   "artist": "Czech National Symphony Orchestra",
+   "album": "Musopen Kickstarter Project",
+   "track": "80",
+   "size": "38024956"
+  },
+  {
+   "name": "Greig_PeerGynt/EdvardGrieg-PeerGyntSuiteNo.1Op.46-03-AnitrasDream.mp3",
+   "source": "derivative",
+   "original": "Greig_PeerGynt/EdvardGrieg-PeerGyntSuiteNo.1Op.46-03-AnitrasDream.flac",
+   "format": "VBR MP3",
+   "length": "03:59",
+   "title": "Edvard Grieg - Peer Gynt Suite No. 1, Op. 46 - 03 - Anitra's Dream",
+   "creator": "Czech National Symphony Orchestra",
+   "album": "Musopen Kickstarter Project",
+   "track": "80",
+   "size": "5193216"
+  },
+  {
+   "name": "Greig_PeerGynt/EdvardGrieg-PeerGyntSuiteNo.1Op.46-03-AnitrasDream.ogg",
+   "source": "derivative",
+   "original": "Greig_PeerGynt/EdvardGrieg-PeerGyntSuiteNo.1Op.46-03-AnitrasDream.flac",
+   "format": "Ogg Vorbis",
+   "length": "237.77",
+   "size": "2520920"
+  },
+  {
+   "name": "Greig_PeerGynt/EdvardGrieg-PeerGyntSuiteNo.1Op.46-04-InTheHallOfTheMountainKing.flac",
+   "source": "original",
+   "format": "Flac",
+   "length": "154.09",
+   "title": "Edvard Grieg - Peer Gynt Suite No. 1, Op. 46 - 04 - In the Hall of the Mountain King",
+   "artist": "Czech National Symphony Orchestra",
+   "album": "Musopen Kickstarter Project",
+   "track": "81",
+   "size": "25778747"
+  },
+  {
+   "name": "Greig_PeerGynt/EdvardGrieg-PeerGyntSuiteNo.1Op.46-04-InTheHallOfTheMountainKing.mp3",
+   "source": "derivative",
+   "original": "Greig_PeerGynt/EdvardGrieg-PeerGyntSuiteNo.1Op.46-04-InTheHallOfTheMountainKing.flac",
+   "format": "VBR MP3",
+   "length": "02:34",
+   "title": "Edvard Grieg - Peer Gynt Suite No. 1, Op. 46 - 04 - In the Hall of the Mountain King",
+   "creator": "Czech National Symphony Orchestra",
+   "album": "Musopen Kickstarter Project",
+   "track": "81",
+   "size": "3305984"
+  },
+  {
+   "name": "Greig_PeerGynt/EdvardGrieg-PeerGyntSuiteNo.1Op.46-04-InTheHallOfTheMountainKing.ogg",
+   "source": "derivative",
+   "original": "Greig_PeerGynt/EdvardGrieg-PeerGyntSuiteNo.1Op.46-04-InTheHallOfTheMountainKing.flac",
+   "format": "Ogg Vorbis",
+   "length": "148.68",
+   "size": "1668316"
+  },
+  {
+   "name": "__ia_thumb.jpg",
+   "source": "original",
+   "format": "Item Tile",
+   "size": "3077"
+  }
+ ]
+}

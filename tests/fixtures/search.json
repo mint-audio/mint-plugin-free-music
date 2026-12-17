@@ -1,0 +1,67 @@
+{
+ "response": {
+  "numFound": 4,
+  "docs": [
+   {
+    "creator": "Brad Sucks",
+    "date": "2012-11-02T00:00:00Z",
+    "downloads": 138,
+    "identifier": "jamendo-117853",
+    "licenseurl": "http://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "subject": [
+     "electricguitar",
+     "electronic",
+     "energetic",
+     "groovy",
+     "guitar",
+     "pop",
+     "rock",
+     "Album"
+    ],
+    "title": "Brad Sucks - Guess Who's a Mess",
+    "year": 2012
+   },
+   {
+    "creator": "Various Artists",
+    "date": "2008-02-14T00:00:00Z",
+    "downloads": 104486,
+    "identifier": "WM076",
+    "licenseurl": "http://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "subject": [
+     "weirdomusic",
+     "porn music",
+     "porn groove",
+     "electronic",
+     "eclectic"
+    ],
+    "title": "Various Artists - Wakka Chikka Wakka Chikka: Porn Music For The Masses Volume 2 [WM076]",
+    "year": 2008
+   },
+   {
+    "creator": "Riding Alone For Thousands Of Miles",
+    "downloads": 1117724,
+    "identifier": "badpanda018",
+    "licenseurl": "http://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "subject": [
+     "bad panda records",
+     "Riding Alone For Thousands Of Miles"
+    ],
+    "title": "Riding Alone for Thousands of Miles – Brick City Love Song [BadPanda018]"
+   },
+   {
+    "downloads": 238893,
+    "identifier": "MusopenCollectionAsFlac",
+    "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+    "subject": [
+     "musopen",
+     "kickstarter",
+     "public domain",
+     "lossless",
+     "flac",
+     "classical music"
+    ],
+    "title": "Musopen Collection as FLAC"
+   }
+  ]
+ }
+}

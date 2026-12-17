@@ -1,0 +1,150 @@
+{
+ "metadata": {
+  "identifier": "badpanda018",
+  "title": "Riding Alone for Thousands of Miles – Brick City Love Song [BadPanda018]",
+  "creator": "Riding Alone For Thousands Of Miles",
+  "licenseurl": "http://creativecommons.org/licenses/by-nc-sa/3.0/",
+  "collection": [
+   "bad-panda",
+   "netlabels"
+  ],
+  "subject": "bad panda records; Riding Alone For Thousands Of Miles"
+ },
+ "files": [
+  {
+   "name": "00RidingAloneForThousandsOfMiles-BrickCityGhosts.jpg",
+   "source": "original",
+   "format": "JPEG",
+   "title": "00 Riding Alone for Thousands of Miles - Brick City Ghosts",
+   "size": "231569"
+  },
+  {
+   "name": "00RidingAloneForThousandsOfMiles-BrickCityGhosts_thumb.jpg",
+   "source": "derivative",
+   "original": "00RidingAloneForThousandsOfMiles-BrickCityGhosts.jpg",
+   "format": "JPEG Thumb",
+   "size": "3376"
+  },
+  {
+   "name": "01RidingAloneForThousandsOfMiles-Lullaby.mp3",
+   "source": "original",
+   "format": "VBR MP3",
+   "length": "509.22",
+   "title": "01 Riding Alone For Thousands Of Miles - lullaby",
+   "artist": "Riding Alone for Thousands of Miles",
+   "album": "Brick City Ghosts",
+   "track": "1/8",
+   "size": "20368851"
+  },
+  {
+   "name": "01RidingAloneForThousandsOfMiles-Lullaby.ogg",
+   "source": "derivative",
+   "original": "01RidingAloneForThousandsOfMiles-Lullaby.mp3",
+   "format": "Ogg Vorbis",
+   "length": "496.11",
+   "size": "5547883"
+  },
+  {
+   "name": "04RidingAloneForThousandsOfMiles-LoveSong.mp3",
+   "source": "original",
+   "format": "VBR MP3",
+   "length": "396.76",
+   "title": "04 Riding Alone For Thousands Of Miles - love song",
+   "artist": "Riding Alone for Thousands of Miles",
+   "album": "Brick City Ghosts",
+   "track": "4/8",
+   "size": "15870567"
+  },
+  {
+   "name": "04RidingAloneForThousandsOfMiles-LoveSong.ogg",
+   "source": "derivative",
+   "original": "04RidingAloneForThousandsOfMiles-LoveSong.mp3",
+   "format": "Ogg Vorbis",
+   "length": "384.97",
+   "size": "4192092"
+  },
+  {
+   "name": "BrickCityLoveSong.jpg",
+   "source": "original",
+   "format": "JPEG",
+   "title": "brick city love song",
+   "size": "120285"
+  },
+  {
+   "name": "BrickCityLoveSong_thumb.jpg",
+   "source": "derivative",
+   "original": "BrickCityLoveSong.jpg",
+   "format": "JPEG Thumb",
+   "size": "4145"
+  },
+  {
+   "name": "RidingAloneForThousandsOfMiles-BrickCityGhosts.zip",
+   "source": "original",
+   "format": "ZIP",
+   "title": "Riding Alone For Thousands Of Miles - Brick City Ghosts",
+   "size": "136508363"
+  },
+  {
+   "name": "RidingAloneForThousandsOfMiles-BrickCityLoveSong.flac",
+   "source": "derivative",
+   "original": "RidingAloneForThousandsOfMiles-BrickCityLoveSong.wav",
+   "format": "Flac",
+   "length": "440.64",
+   "size": "36505915"
+  },
+  {
+   "name": "RidingAloneForThousandsOfMiles-BrickCityLoveSong.jpg",
+   "source": "original",
+   "format": "JPEG",
+   "title": "Riding Alone For Thousands Of Miles - Brick City Love Song",
+   "size": "174280"
+  },
+  {
+   "name": "RidingAloneForThousandsOfMiles-BrickCityLoveSong.mp3",
+   "source": "original",
+   "format": "VBR MP3",
+   "length": "443.96",
+   "title": "Riding Alone For Thousands Of Miles - Brick City Love Song",
+   "artist": "Riding Alone for Thousands of Miles",
+   "creator": "Riding Alone for Thousands of Miles",
+   "album": "[BadPanda018] Brick City Love Song",
+   "size": "17758680"
+  },
+  {
+   "name": "RidingAloneForThousandsOfMiles-BrickCityLoveSong.ogg",
+   "source": "derivative",
+   "original": "RidingAloneForThousandsOfMiles-BrickCityLoveSong.wav",
+   "format": "Ogg Vorbis",
+   "length": "435.39",
+   "size": "4787203"
+  },
+  {
+   "name": "RidingAloneForThousandsOfMiles-BrickCityLoveSong.wav",
+   "source": "original",
+   "format": "WAVE",
+   "length": "440.64",
+   "title": "riding alone for thousands of miles - brick city love song",
+   "track": "01",
+   "size": "84605684"
+  },
+  {
+   "name": "RidingAloneForThousandsOfMiles-BrickCityLoveSong_thumb.jpg",
+   "source": "derivative",
+   "original": "RidingAloneForThousandsOfMiles-BrickCityLoveSong.jpg",
+   "format": "JPEG Thumb",
+   "size": "3171"
+  },
+  {
+   "name": "__ia_thumb.jpg",
+   "source": "original",
+   "format": "Item Tile",
+   "size": "10776"
+  },
+  {
+   "name": "badpanda018_meta.xml",
+   "source": "metadata",
+   "format": "Metadata",
+   "size": "1450"
+  }
+ ]
+}
